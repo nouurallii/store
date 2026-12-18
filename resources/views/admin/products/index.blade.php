@@ -1,45 +1,36 @@
 @extends('layouts.admin')
-
 @section('content')
-<div dir="rtl">
-    <h2>الأصناف</h2>
-    <a href="{{ route('categories.create') }}">إضافة صنف</a>
 
-    @if ($errors->any())
-        <div>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+<div class="py-5">
+    <a href="{{ url('products/create') }}" class="btn btn-dark mb-3">أضف منتج جديد</a>
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">اسم المنتج</th>
+      <th scope="col">الصنف</th>
+      <th scope="col">السعر</th>
+      <th scope="col">الكمية</th>
+      <th scope="col">الأحداث</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach ($products as $Key=>$product)
+ <tr>
+      <th scope="row">{{++$Key}}</th>
+      <td>{{$product->name}}</td>
+      <td>{{$product->category->name}}</td>
+      <td>{{$product->price}}</td>
+      <td>{{$product->quantity}}</td>
+      <td>
+        <a href="{{url('products/delete/'.$product->id)}}" class="btn btn-danger">حذف</a>
+        <a href="{{url('products/edit/'.$product->id)}}" class="btn btn-info">تعديل</a>
+    </td>
+    </tr>
+    @endforeach
 
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>اسم الصنف</th>
-                <th>الأحداث</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($categories as $category)
-                <tr>
-                    <td>{{ $category->id }}</td>
-                    <td>{{ $category->name }}</td>
-                    <td>
-                        <a href="{{ route('categories.edit', $category->id) }}">تعديل</a>
 
-                        <form action="{{ route('categories.destroy', $category->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">حذف</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
+  </tbody>
+</table>
 </div>
 @endsection

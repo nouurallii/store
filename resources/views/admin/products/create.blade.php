@@ -1,55 +1,38 @@
 @extends('layouts.admin')
-
 @section('content')
-<div dir="rtl">
-    <h2>إضافة منتج</h2>
+<div class="py-3">
+<form action="{{url('products/store')}}" method="post">
+ <div class="mb-3">
+  <label for="nameFormControlInput" class="form-label">اسم المنتج</label>
+  <input type="text" class="form-control" id="name" name="name" placeholder="اسم المنتج">
+</div>
+<div class="mb-3">
+  <label for="quantityFormControlInput" class="form-label">الكمية </label>
+  <input type="number" class="form-control" id="quantity" name="quantity" >
+</div>
+<div class="mb-3">
+  <label for="quantityFormControlInput" class="form-label">السعر</label>
+  <input type="number" class="form-control" id="price" name="price"  >
+</div>
+<div class="mb-3">
+  <label for="descriptionFormControlTextarea1" class="form-label">وصف المنتج</label>
+  <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+</div>
+<div class="mb-3">
+    <label for="descriptionFormControlTextarea1" class="form-label">اختر الصنف</label>
+    <select class="form-control" name="category" id="category">
+        <option value="#"></option>
 
-    @if ($errors->any())
-        <div>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+        @foreach ($categories as $category)
+            <option value="{{$category->id}}">{{$category->name}}</option>
+        @endforeach
 
-    <form action="{{ route('products.store') }}" method="POST">
-        @csrf
 
-        <div>
-            <label for="name">اسم المنتج</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}" required>
-        </div>
-
-        <div>
-            <label for="quantity">الكمية</label>
-            <input type="number" id="quantity" name="quantity" value="{{ old('quantity') }}" required>
-        </div>
-
-        <div>
-            <label for="price">السعر</label>
-            <input type="number" step="0.01" id="price" name="price" value="{{ old('price') }}" required>
-        </div>
-
-        <div>
-            <label for="description">الوصف</label>
-            <textarea id="description" name="description">{{ old('description') }}</textarea>
-        </div>
-
-        <div>
-            <label for="category_id">اختر الصنف</label>
-            <select id="category_id" name="category_id" class="form-control select-control" required>
-                <option value="">اختر الصنف</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        <button type="submit">حفظ</button>
-    </form>
+    </select>
+</div>
+<div class="mb-3">
+  <input type="submit" value ="احفظ" class="btn btn-info">
+</div>
+</form>
 </div>
 @endsection
